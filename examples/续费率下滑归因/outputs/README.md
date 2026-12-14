@@ -16,6 +16,6 @@ bash examples/续费率下滑归因/outputs/regenerate.sh
 | [06_验收记录.txt](06_验收记录.txt) | `runtime/tools/accept_record.py write` | 验收记录长什么样：按文件内容指纹记一行 |
 | [07_gate_放行.txt](07_gate_放行.txt) | `runtime/hooks/gate.py` | 写了记录之后再发，验收门不输出任何东西，就是放行 |
 | [08_进度卡.txt](08_进度卡.txt) | `runtime/bin/card.py` 的 `build()` | 飞书进度卡上的文字（只渲染，不发送） |
-| [09_recompute.txt](09_recompute.txt) | `analysis/recompute.py` | 报告里的每个数从哪来 |
+| [09_recompute.txt](09_recompute.txt) | `analysis/recompute.py` | 报告里的每个数从哪来；末尾两行是价格情景（维持新价和调回原价的每周续费收入、打平点），报告没用，供技能文档里的故事线清单例子引用 |
 
 两位验收员（`cold-reader`、`chart-number-checker`）的报告是模型的输出，每次措辞不同，这里不放手写的样子，免得被当成真实输出。它们交回的格式见仓库 `agents/` 里两个文件的最后一节。

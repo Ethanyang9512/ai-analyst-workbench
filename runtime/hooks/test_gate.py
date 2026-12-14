@@ -98,7 +98,7 @@ def main():
     open(FLAG, "w").close()
     ok("强制·无记录", gate(SEND + "deck.pptx"), "deny")
     why = reason(SEND + "deck.pptx")
-    ok("拦下时指向 workflow.md 的分档、写清记录要带什么，不重复三档全文，小改不再叫人跳过", all(w in why for w in (
+    ok("拦下时指向 workflow.md 的分档、写清记录要带什么，不重复分档全文，小改不再叫人跳过", all(w in why for w in (
         "按 workflow.md 的分档验收（先跑 deckcheck.py scope 和 accept_record.py status 定档）",
         "写记录时带 --tier 和 --pages", "没请某位验收员时写 --reader 或 --visual \"不适用：原因\"",
         "ACCEPT_SKIP")) and "不超过 3 页" not in why and "小改动、中间文件" not in why, True)

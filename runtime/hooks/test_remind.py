@@ -124,12 +124,12 @@ def main():
         if os.path.exists(turn):
             os.remove(turn)
 
-    # ---- 1a 三问自答、挂在第 1 条“动手前写理解”上；三档全文只留在 workflow.md，钩子里只指过去
+    # ---- 1a 三问自答、挂在第 1 条“动手前写理解”上；分档全文只留在 workflow.md，钩子里只指过去
     three = ("新增一组页或口径要变时，写理解时用一句话自答三问：口径是不是同一个、和谁比、听众拿它做什么"
              "（项目约定页已写明的照写；小改不写）。")
     res.append(("三问自答、挂在第 1 条上，每轮都带", three in BASE.split("\n2.")[0] and three in build(wrap("在吗"))))
     res.append(("不再用没定义的“我的理解和打算”", "我的理解和打算" not in BASE + DOC))
-    res.append(("文档提醒只留一句分档验收，不重复三档全文", DOC.endswith(
+    res.append(("文档提醒只留一句分档验收，不重复分档全文", DOC.endswith(
         "改稿按 workflow.md 的分档验收：先跑 deckcheck.py scope 和 accept_record.py status 定档。")
         and "不超过 3 页" not in DOC and "--tier" not in DOC))
     why = gate.message(["x.pptx"], True)

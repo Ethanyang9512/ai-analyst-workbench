@@ -30,7 +30,7 @@ python3 analysis/recompute.py
 | [需求包_v1.md](需求包_v1.md) | 自足的需求包，末行是固定句 | 第 3 步 |
 | [sql/S01_到期订阅明细_v1.sql](sql/S01_到期订阅明细_v1.sql)、[sql/_CHANGELOG.md](sql/_CHANGELOG.md) | 分步 SQL（带 header 注释）和变更记录 | 第 3–4 步 |
 | [round1/审核报告_v1_示例.md](round1/审核报告_v1_示例.md) | 数据包第 1 轮审核报告 | 第 4 步 |
-| [data/weekly_by_segment.csv](data/weekly_by_segment.csv)、[analysis/recompute.py](analysis/recompute.py) | 汇总后的数据和重算脚本 | 第 4–5 步 |
+| [data/weekly_by_segment.csv](data/weekly_by_segment.csv)、[analysis/recompute.py](analysis/recompute.py) | 汇总后的数据和重算脚本（末尾另算一组价格情景，本例报告没用，供技能文档里的故事线清单例子引用） | 第 4–5 步 |
 | [报告骨架.md](报告骨架.md) | 每章一句结论 + 图标题，先给用户确认 | 第 5 步 |
 | [outputs/](outputs/) | 检查程序对本例跑出来的真实输出 | 第 6 步 |
 | [_CONVENTIONS.md](_CONVENTIONS.md)、[_glossary.md](_glossary.md) | 口径与用词约定（含给程序读的 json）、术语表 | 第 2 步起，第 8 步补 |
@@ -67,7 +67,7 @@ python3 analysis/recompute.py
 
 ## 第 4 步：审数据包
 
-数据包（zip）回来，分析助手先用 `extract_package.py` 解到 `round1/pkg/`（新目录、不覆盖、拒绝越界路径），再跑 `pkgcheck.py`（说改了没重跑、公式缓存为空、明文个人信息、时间窗缺天），然后按六个攻击点人工审，并做一次最小的独立复算。结果写成 [round1/审核报告_v1_示例.md](round1/审核报告_v1_示例.md)：
+数据包（zip）回来，分析助手先用 `extract_package.py` 解到 `round1/pkg/`（新目录、不覆盖、拒绝越界路径），再跑 `pkgcheck.py`（说改了没重跑、公式缓存为空、明文个人信息、时间窗缺天），然后按八个攻击点人工审，并做一次最小的独立复算。结果写成 [round1/审核报告_v1_示例.md](round1/审核报告_v1_示例.md)：
 
 - 一条 P2：核对文件按 UTC 日期切周，和按本地时间的明细对不上；
 - 一条 P3：渠道名称有两种写法。
@@ -84,7 +84,7 @@ python3 analysis/recompute.py
 
 1. **程序检查**（几秒钟，真实输出见 [outputs/](outputs/)）：`style_lint.py` 查硬禁词、`deckcheck.py text` 查约定页里的禁用词和同一个东西几种写法、`figcheck.py` 查图里文字重叠和出界、`trace_scan.py` 查内部痕迹（协作方名字、过程用词、本机路径）。
 2. **定档**：新写的第一版、用户又说“周会要讲”，按**全稿**验收。
-3. **两位验收员**（子代理）：读者验收员只读成品和术语表，像一个没有背景的业务同事那样冷读，提出“首次续费”首次出现没解释；图表数字验收员逐张看图、回 `data/` 抽核 12 个数、对照约定页，无必须改。只有必须改才返工。
+3. **两位验收员**（子代理）：读者验收员只读成品和术语表，像一个没有背景的业务同事那样冷读，提出“首次续费”首次出现没解释；图表数字验收员逐张看图、回 `data/` 抽核 12 个数、对照约定页，无必须改。必须改的返工；数和口径错，不论验收员标成哪一级都纠正。
 4. **写验收记录**，再另起一条命令发送：
 
 ```bash
